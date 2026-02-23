@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:3000
+@token = {{login.response.body.token}}
+
+###
+# LOGIN
+# @name login
+POST http://192.168.18.22:3000/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+###
+# LIST FILES
+GET http://192.168.18.22:3000/files
+Authorization: Bearer {{token}}
+
+###
+# DOWNLOAD FILE
+# Cambia el nombre
+GET http://192.168.18.22:3000/files/test.mp4
+Authorization: Bearer {{token}}
+
+###
+# STREAM FILE
+# útil para video/audio
+GET http://192.168.18.22:3000/stream/test.mp4
+Authorization: Bearer {{token}}
+Range: bytes=0-1000000
+
+###
+# UPLOAD FILE
+POST http://192.168.18.22:3000/upload
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary
+
+------WebKitFormBoundary
+Content-Disposition: form-data; name="file"; filename="test.txt"
+Content-Type: text/plain
+
+< ./test.txt
+------WebKitFormBoundary--
+
+###
+# DELETE FILE
+DELETE http://192.168.18.22:3000/files/test.txt
+Authorization: Bearer {{token}}
